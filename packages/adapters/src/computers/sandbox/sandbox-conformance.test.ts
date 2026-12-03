@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ComputerRef, ProcessEvent, SandboxProvider } from "@rakazo/adapter-kit";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { emulatedAzureSandboxes } from "../../providers/computer/azure-sandboxes/azure-sandboxes-sandbox.test-support.js";
 import {
   fakeBoatProvider as fakeBoat,
   routeFakeBoatDownloads,
@@ -114,6 +115,11 @@ const fixtures: Record<KnownSandboxKind, SandboxConformanceFixture> = {
   railway: { provider: () => emulatedRailway().provider, workspace: false, unsetEnv: true },
   digitalocean: {
     provider: () => emulatedDigitalOcean().provider,
+    workspace: true,
+    unsetEnv: true,
+  },
+  "azure-sandboxes": {
+    provider: () => emulatedAzureSandboxes().provider,
     workspace: true,
     unsetEnv: true,
   },

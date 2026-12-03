@@ -1,3 +1,4 @@
+import { azureSandboxesComputer } from "../providers/computer/azure-sandboxes/azure-sandboxes-computer.js";
 import { boatComputer } from "../providers/computer/boat/boat-computer.js";
 import { boxdComputer } from "../providers/computer/boxd/boxd-computer.js";
 import { createosComputer } from "../providers/computer/createos/createos-computer.js";
@@ -35,6 +36,7 @@ export const computerProviders = {
   instabox: instaboxComputer,
   railway: railwayComputer,
   digitalocean: digitaloceanComputer,
+  "azure-sandboxes": azureSandboxesComputer,
   kubernetes: kubernetesComputer,
   incus: incusComputer,
   exe: exeComputer,
